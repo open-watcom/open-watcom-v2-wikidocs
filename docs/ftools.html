@@ -5434,6 +5434,12 @@
  executed by the DOS command processor or shell, &quot;COMMAND.COM&quot;.&nbsp; The<tt> .CMD</tt> files must be executed by
  the OS/2 command processor or shell, &quot;CMD.EXE&quot; Make will search along the &quot;PATH&quot; for the command and
  depending on the file extension the file will be executed in the proper manner.
+<br><br><b><i>Hint:</i></b>&nbsp; Commands that are not intercepted by Make are left for the host command processor to interpret.
+&nbsp; On DOS, Windows, and OS/2, a forward slash introduces a command switch rather than a directory separator.&nbsp; In
+ particular, a command beginning with &quot;X:/path/program&quot; can be interpreted as the internal &quot;X:&quot; drive-change
+ command, with the remaining text ignored.&nbsp; Use the host-native backslash in such executable paths, or construct the
+ command from an automatic macro for a target or dependency.&nbsp; Make normalizes filenames in rules and their automatic
+ macros; it does not rewrite arbitrary command arguments.
 <br><br>If Make detects any input or output redirection characters (these are &quot;&gt;&quot;, &quot;&lt;&quot;, and &quot;|&quot;)
  in the command, it will be executed by the shell.
 <br><br>Under DOS, an asterisk prefix (*) will cause Make to examine the length of the command argument.&nbsp; If it is too
